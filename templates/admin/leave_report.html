@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4">Admin Leave Report & Analytics</h3>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Employees</h5>
+                <p class="card-text fs-1">{{ total_employees }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body">
+                <h5 class="card-title">Approved Requests</h5>
+                <p class="card-text fs-1">{{ total_approved_requests }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Requests by Status</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-info">
+        <tr>
+            <th>Status</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for count in status_counts %}
+        <tr>
+            <td>{{ count.status }}</td>
+            <td>{{ count.total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Requests by Type</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-info">
+        <tr>
+            <th>Leave Type</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for count in type_counts %}
+        <tr>
+            <td>{{ count.leave_type }}</td>
+            <td>{{ count.total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

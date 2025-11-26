@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>My Leave Requests</h3>
+
+{% if leaves %}
+<table class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Date Range</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for leave in leaves %}
+        <tr>
+            <td><small>{{ leave.id|slice:":8" }}...</small></td>
+            <td>{{ leave.leave_type }}</td>
+            <td>{{ leave.start_date }} - {{ leave.end_date }}</td>
+            <td><span class="badge bg-{% if leave.status == 'Approved' %}success{% elif leave.status == 'Rejected' %}danger{% else %}warning{% endif %}">{{ leave.status }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <div class="alert alert-info">You have no leave requests yet. <a href="{% url 'apply-leave' %}" class="alert-link">Apply now</a>.</div>
+{% endif %}
+{% endblock %}
